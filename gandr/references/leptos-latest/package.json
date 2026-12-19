@@ -1,0 +1,10 @@
+{
+  "name": "js-framework-benchmark-leptos-latest",
+  "version": "1.0.0",
+  "private": true,
+  "js-framework-benchmark": {
+    "frameworkVersion": "0.8.23",
+    "language": "Rust",
+    "frameworkHomeURL": "https://github.com/leptos-rs/leptos"
+  }
+}

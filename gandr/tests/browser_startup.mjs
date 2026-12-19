@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {launchBeforeWorkloadWithRetry} from '../../webdriver-ts/dist/puppeteerAccess.js';
+const browser={id:'browser'};
+let calls=0;
+assert.equal(await launchBeforeWorkloadWithRetry(async()=>{calls++;return browser;}),browser);
+assert.equal(calls,1);
+const timeout=()=>Object.assign(new Error('launch timed out'),{name:'TimeoutError'});
+calls=0;
+assert.equal(await launchBeforeWorkloadWithRetry(async()=>{if(++calls===1)throw timeout();return browser;}),browser);
+assert.equal(calls,2);
+calls=0;
+await assert.rejects(launchBeforeWorkloadWithRetry(async()=>{calls++;throw timeout();}),{name:'TimeoutError'});
+assert.equal(calls,2);
+calls=0;
+await assert.rejects(launchBeforeWorkloadWithRetry(async()=>{calls++;throw new Error('invalid executable');}),/invalid executable/);
+assert.equal(calls,1);
+console.log('PASS browser startup: success once, startup timeout retries once, repeated timeout fails, other errors fail immediately');

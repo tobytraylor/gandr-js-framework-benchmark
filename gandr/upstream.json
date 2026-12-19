@@ -1,0 +1,81 @@
+{
+  "repository": "https://github.com/krausest/js-framework-benchmark.git",
+  "revision": "c821254606a2450de0d90f5c95042ab4ab862e0b",
+  "frameworks": [
+    "keyed/gandr",
+    "keyed/solid-latest",
+    "keyed/leptos-latest",
+    "keyed/react-latest",
+    "keyed/vue-latest",
+    "keyed/svelte-latest",
+    "keyed/vanillajs",
+    "keyed/vue-vapor",
+    "keyed/dioxus",
+    "keyed/marko"
+  ],
+  "cpuCases": [
+    "01_run1k",
+    "02_replace1k",
+    "03_update10th1k_x16",
+    "04_select1k",
+    "05_swap1k",
+    "06_remove-one-1k",
+    "07_create10k",
+    "08_create1k-after1k_x2",
+    "09_clear1k_x8"
+  ],
+  "runner": "puppeteer",
+  "notes": "Local ports, CDP pipe, and environment switch for existing ALLOW_BATCHING setting. Runs disable batching to isolate browser traces per sample; upstream workloads, warmups, tracing, statistics and correctness checks remain intact. One bounded retry for puppeteer.launch TimeoutError only, before any workload/page/trace. Workload failures and recorded samples are never retried or discarded by this policy.",
+  "references": {
+    "solid-latest": {
+      "version": "2.0.5",
+      "template": "keyed/solid-next",
+      "babelPlugin": "2.0.4"
+    },
+    "leptos-latest": {
+      "version": "0.8.23",
+      "template": "keyed/leptos",
+      "toolchain": "stable Rust, csr + delegation, release LTO/wasm-opt O4"
+    },
+    "react-latest": {
+      "version": "19.3.1",
+      "template": "keyed/react-hooks",
+      "reactDom": "19.3.1",
+      "variant": "hooks, production, no React Compiler"
+    },
+    "vue-latest": {
+      "version": "3.5.47",
+      "template": "keyed/vue",
+      "variant": "standard Vue SFC, production Vite"
+    },
+    "svelte-latest": {
+      "version": "5.60.2",
+      "template": "keyed/svelte",
+      "variant": "Svelte 5 runes, production Rollup/Terser"
+    }
+  },
+  "historicalFrameworkAliases": {
+    "keyed/goose-plus": "keyed/gandr"
+  },
+  "upstreamEntries": {
+    "vanillajs": {
+      "version": "1.1.1",
+      "variant": "upstream keyed JavaScript reference"
+    },
+    "vue-vapor": {
+      "version": "3.6.0-rc.5",
+      "variant": "upstream Vue Vapor prerelease, package-lock pinned"
+    },
+    "dioxus": {
+      "version": "0.7.2",
+      "variant": "upstream committed prebuilt production Wasm, not locally rebuilt"
+    },
+    "marko": {
+      "version": "6.3.28",
+      "variant": "upstream Marko 6 static-adapter production build, package-lock pinned"
+    }
+  },
+  "forkRepository": "https://github.com/tobytraylor/gandr-js-framework-benchmark",
+  "gandrRepository": "https://github.com/tobytraylor/gandr",
+  "upstreamPrDeferredUntilGandrLive": true
+}

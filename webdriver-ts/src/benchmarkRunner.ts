@@ -328,8 +328,8 @@ async function main() {
     port: getPort(),
     host: "localhost",
     browser: args.browser,
-    remoteDebuggingPort: 9999,
-    chromePort: 9998,
+    remoteDebuggingPort: Number(process.env.GOOSE_BENCH_CHROME_PORT ?? 5592),
+    chromePort: Number(process.env.GOOSE_BENCH_DRIVER_PORT ?? 5593),
     headless: args.headless,
     chromeBinaryPath: args.chromeBinary,
     numIterationsForCPUBenchmarks:

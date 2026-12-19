@@ -96,3 +96,11 @@ build.zip
 
 #haskell
 dist-newstyle/
+
+# Local reference build trees are regenerated from gandr/references.
+/frameworks/keyed/solid-latest/
+/frameworks/keyed/leptos-latest/
+/frameworks/keyed/react-latest/
+/frameworks/keyed/vue-latest/
+/frameworks/keyed/svelte-latest/
+!gandr/references/leptos-latest/Cargo.lock

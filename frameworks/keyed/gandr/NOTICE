@@ -1,0 +1,24 @@
+Gandr
+Copyright 2026 Gandr contributors
+
+Gandr's original source and documentation are licensed under the Apache
+License, Version 2.0. See LICENSE.
+
+This repository also contains separately licensed third-party material. The
+source and license files remain beside each vendored package, and the pinned
+source hashes and revisions are recorded in third_party/dependencies.json:
+
+* goose-text, goose-argparse, goose-url and goose-watch: Apache-2.0
+* Goose-to-Wasm browser host modules: Apache-2.0. See
+  packages/browser/vendor/LICENSE and third_party/dependencies.json.
+* Lucide icon assets: ISC; the bundled upstream license also preserves the
+  Feather MIT attribution. See packages/browser/vendor/lucide/.
+* `website/public/logo.png` is a project asset supplied by Toby; the derived
+  SVG studies and website variants are kept with their review notes under
+  `docs/design/logo-svg.md` and `docs/design/logo-layers.md`.
+* Goose and goose-to-wasm tool distributions, TinyCC, and any other packaged
+  runtime inputs retain their upstream licenses in the generated distribution
+  under licenses/. They are not relicensed by Gandr.
+
+Archived benchmark inputs and comparison frameworks retain their own licenses
+and are governed by the notices shipped with their source or result bundle.

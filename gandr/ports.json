@@ -1,0 +1,32 @@
+{
+  "project": "gandr",
+  "reservedRange": {
+    "start": 5575,
+    "end": 5599
+  },
+  "development": {
+    "reactor": 5575,
+    "prototype": 5576,
+    "alternate": 5590
+  },
+  "benchmarks": {
+    "server": 5591,
+    "chrome": 5592,
+    "driver": 5593
+  },
+  "tests": {
+    "browser": 5577,
+    "resumption": 5578,
+    "reactive": 5579,
+    "graph": 5580,
+    "solid": 5581,
+    "examples": 5582,
+    "reactor": 5583,
+    "reactorOverload": 5584,
+    "reactorShutdown": 5585,
+    "streams": 5586,
+    "tasks": 5587,
+    "regions": 5588,
+    "site": 5589
+  }
+}

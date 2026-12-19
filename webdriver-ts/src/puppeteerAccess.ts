@@ -103,6 +103,20 @@ function browserPath(benchmarkOptions: BenchmarkOptions) {
   }
 }
 
+// Transport resilience only: this wraps browser creation, before pages, warmups or tracing.
+export async function launchBeforeWorkloadWithRetry(
+  launch: () => Promise<puppeteer.Browser>,
+): Promise<puppeteer.Browser> {
+  try {
+    return await launch();
+  } catch (error) {
+    if (!(error instanceof Error) || error.name !== "TimeoutError") throw error;
+    // Puppeteer closes failed launch/page-target processes before rejecting.
+    console.warn("[browser-startup-retry] Timeout before workload; retrying browser creation once.");
+    return await launch();
+  }
+}
+
 export async function startBrowser(benchmarkOptions: BenchmarkOptions): Promise<puppeteer.Browser> {
   const width = 1280;
   const height = 800;
@@ -128,8 +142,9 @@ export async function startBrowser(benchmarkOptions: BenchmarkOptions): Promise<
   if (benchmarkOptions.headless) args.push("--headless=new");
 
   console.log("browser arguments", args);
-  const browser = await puppeteer.launch({
+  const browser = await launchBeforeWorkloadWithRetry(() => puppeteer.launch({
     headless: false,
+    pipe: true, // Gandr: CDP over pipes, no arbitrary debugging listener.
     executablePath: browserPath(benchmarkOptions),
     args,
     dumpio: false,
@@ -137,6 +152,6 @@ export async function startBrowser(benchmarkOptions: BenchmarkOptions): Promise<
       width,
       height,
     },
-  });
+  }));
   return browser;
 }

@@ -1,0 +1,87 @@
+diff --git a/webdriver-ts/src/benchmarkRunner.ts b/webdriver-ts/src/benchmarkRunner.ts
+index 0cabc9b..1eb8fcd 100644
+--- a/webdriver-ts/src/benchmarkRunner.ts
++++ b/webdriver-ts/src/benchmarkRunner.ts
+@@ -328,8 +328,8 @@ async function main() {
+     port: getPort(),
+     host: "localhost",
+     browser: args.browser,
+-    remoteDebuggingPort: 9999,
+-    chromePort: 9998,
++    remoteDebuggingPort: Number(process.env.GOOSE_BENCH_CHROME_PORT ?? 5592),
++    chromePort: Number(process.env.GOOSE_BENCH_DRIVER_PORT ?? 5593),
+     headless: args.headless,
+     chromeBinaryPath: args.chromeBinary,
+     numIterationsForCPUBenchmarks:
+diff --git a/webdriver-ts/src/common.ts b/webdriver-ts/src/common.ts
+index 9c5c60c..8379ce8 100644
+--- a/webdriver-ts/src/common.ts
++++ b/webdriver-ts/src/common.ts
+@@ -80,7 +80,7 @@ export let config = {
+   STARTUP_DURATION_FROM_EVENTLOG: true,
+   STARTUP_SLEEP_DURATION: 1000,
+   WRITE_RESULTS: true,
+-  ALLOW_BATCHING: true,
++  ALLOW_BATCHING: process.env.GOOSE_BENCH_BATCHING !== "0", // Gandr: isolate browser traces per sample.
+   BENCHMARK_RUNNER: BenchmarkRunner.PUPPETEER,
+   PUPPETEER_WAIT_MS: 0,
+ };
+diff --git a/webdriver-ts/src/isKeyed.ts b/webdriver-ts/src/isKeyed.ts
+index 649414d..de56d4a 100644
+--- a/webdriver-ts/src/isKeyed.ts
++++ b/webdriver-ts/src/isKeyed.ts
+@@ -24,8 +24,8 @@ let benchmarkOptions: BenchmarkOptions = {
+   port: getPort(),
+   host: "localhost",
+   browser: args.browser,
+-  remoteDebuggingPort: 9999,
+-  chromePort: 9998,
++  remoteDebuggingPort: Number(process.env.GOOSE_BENCH_CHROME_PORT ?? 5592),
++  chromePort: Number(process.env.GOOSE_BENCH_DRIVER_PORT ?? 5593),
+   headless: args.headless,
+   chromeBinaryPath: args.chromeBinary,
+   numIterationsForCPUBenchmarks:
+diff --git a/webdriver-ts/src/puppeteerAccess.ts b/webdriver-ts/src/puppeteerAccess.ts
+index 8ab2891..7a8b1cb 100644
+--- a/webdriver-ts/src/puppeteerAccess.ts
++++ b/webdriver-ts/src/puppeteerAccess.ts
+@@ -103,6 +103,20 @@ function browserPath(benchmarkOptions: BenchmarkOptions) {
+   }
+ }
+ 
++// Transport resilience only: this wraps browser creation, before pages, warmups or tracing.
++export async function launchBeforeWorkloadWithRetry(
++  launch: () => Promise<puppeteer.Browser>,
++): Promise<puppeteer.Browser> {
++  try {
++    return await launch();
++  } catch (error) {
++    if (!(error instanceof Error) || error.name !== "TimeoutError") throw error;
++    // Puppeteer closes failed launch/page-target processes before rejecting.
++    console.warn("[browser-startup-retry] Timeout before workload; retrying browser creation once.");
++    return await launch();
++  }
++}
++
+ export async function startBrowser(benchmarkOptions: BenchmarkOptions): Promise<puppeteer.Browser> {
+   const width = 1280;
+   const height = 800;
+@@ -128,8 +142,9 @@ export async function startBrowser(benchmarkOptions: BenchmarkOptions): Promise<
+   if (benchmarkOptions.headless) args.push("--headless=new");
+ 
+   console.log("browser arguments", args);
+-  const browser = await puppeteer.launch({
++  const browser = await launchBeforeWorkloadWithRetry(() => puppeteer.launch({
+     headless: false,
++    pipe: true, // Gandr: CDP over pipes, no arbitrary debugging listener.
+     executablePath: browserPath(benchmarkOptions),
+     args,
+     dumpio: false,
+@@ -137,6 +152,6 @@ export async function startBrowser(benchmarkOptions: BenchmarkOptions): Promise<
+       width,
+       height,
+     },
+-  });
++  }));
+   return browser;
+ }

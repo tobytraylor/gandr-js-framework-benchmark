@@ -1,0 +1,14 @@
+{
+  "name": "js-framework-benchmark-gandr",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "js-framework-benchmark": {
+    "frameworkVersion": "0.0.1-prototype",
+    "language": "Goose / GSX",
+    "issues": []
+  },
+  "scripts": {
+    "build-prod": "python3 build.py"
+  }
+}

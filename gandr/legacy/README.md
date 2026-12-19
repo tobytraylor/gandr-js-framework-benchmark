@@ -1,0 +1,1 @@
+Historical diagnostic utilities retained verbatim for source provenance. They are not the canonical runner and have not been rerun or path-adapted in this migration. Use ../scripts/run.py for the supported upstream workflow.

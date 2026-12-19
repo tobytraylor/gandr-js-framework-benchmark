@@ -1,0 +1,6 @@
+build/
+/results/
+.tools/
+node_modules/
+__pycache__/
+.local.json

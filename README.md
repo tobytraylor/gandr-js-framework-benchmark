@@ -1,3 +1,8 @@
+> **Gandr fork:** the local compiler-backed entry, reproducible setup and measurement
+> notes are in [gandr/README.md](gandr/README.md). Compact validated local results are
+> in [gandr/published](gandr/published). The upstream documentation and scores below
+> retain their original provenance; this fork does not claim upstream acceptance.
+
 # js-framework-benchmark
 
 This is a simple benchmark for several javascript frameworks. The benchmarks creates a large table with randomized entries and measures the time for various operations including rendering duration.

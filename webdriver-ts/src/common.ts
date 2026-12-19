@@ -80,7 +80,7 @@ export let config = {
   STARTUP_DURATION_FROM_EVENTLOG: true,
   STARTUP_SLEEP_DURATION: 1000,
   WRITE_RESULTS: true,
-  ALLOW_BATCHING: true,
+  ALLOW_BATCHING: process.env.GOOSE_BENCH_BATCHING !== "0", // Gandr: isolate browser traces per sample.
   BENCHMARK_RUNNER: BenchmarkRunner.PUPPETEER,
   PUPPETEER_WAIT_MS: 0,
 };

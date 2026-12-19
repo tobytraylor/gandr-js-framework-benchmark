@@ -1,0 +1,5 @@
+app.wasm
+collection-bridge.js
+vendor/
+
+.build/
